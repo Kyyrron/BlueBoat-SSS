@@ -6,7 +6,6 @@ paths:
 ---
 # Non-negotiable constraints of the sonar data and the GCS (NC #1–#16)
 
-*Loaded automatically when a matching file is read or edited. The text below is `.claude/constraints.md`*
-*(imported), the detail that this repository's `.claude/CLAUDE.md` summarises.*
-
-@../constraints.md
+**Read `.claude/constraints.md` before relying on or changing anything this rule's paths cover**: it is the detail
+that this repository's `.claude/CLAUDE.md` summarises. Not imported here: an `@` import in a path-scoped rule
+loads its file into every session whatever the paths say (observed 2026-12-06).
