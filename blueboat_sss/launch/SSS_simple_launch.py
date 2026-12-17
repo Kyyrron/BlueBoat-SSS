@@ -18,6 +18,14 @@ the launch file the GCS starts; with its "Sonar: Real" selector it also starts
 this driver, so this file is only needed to run the driver by hand.
 """
 
+# ROS isolation (2026-12-11): every process of this launch joins ROS on this PC only,
+# whatever the shell that started it says.
+import os as _os
+
+_os.environ["ROS_AUTOMATIC_DISCOVERY_RANGE"] = "LOCALHOST"
+for _var in ("ROS_STATIC_PEERS", "ROS_LOCALHOST_ONLY"):
+    _os.environ.pop(_var, None)
+
 from simple_launch import SimpleLauncher
 
 def generate_launch_description():

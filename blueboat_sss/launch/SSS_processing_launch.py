@@ -61,6 +61,14 @@ rather than from the area to cover; project_synthesis.md 8.5 sets 20 m per
 side for every survey condition (owner, 2026-10-20).
 """
 
+# ROS isolation (2026-12-11): every process of this launch joins ROS on this PC only,
+# whatever the shell that started it says.
+import os as _os
+
+_os.environ["ROS_AUTOMATIC_DISCOVERY_RANGE"] = "LOCALHOST"
+for _var in ("ROS_STATIC_PEERS", "ROS_LOCALHOST_ONLY"):
+    _os.environ.pop(_var, None)
+
 from simple_launch import SimpleLauncher
 
 

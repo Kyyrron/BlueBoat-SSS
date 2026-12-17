@@ -12,6 +12,7 @@ laptop, no boat, no ROS installation required.
 from __future__ import annotations
 
 import argparse
+import os
 import signal
 import sys
 from pathlib import Path
@@ -105,4 +106,13 @@ def main(argv: Optional[list[str]] = None) -> int:
 
 
 if __name__ == "__main__":
+    # Started from a shell without the pin: restart once with it, so that
+    # check_ros_isolation.py (which reads the environment at start) sees it.
+    try:
+        with open("/proc/self/environ", "rb") as _f:
+            _pinned = b"ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" in _f.read().split(b"\0")
+    except OSError:
+        _pinned = True
+    if not _pinned:
+        os.execv(sys.executable, [sys.executable] + sys.orig_argv[1:])
     raise SystemExit(main())

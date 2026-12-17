@@ -70,6 +70,14 @@ transducer_x_offset_m   float, default TRANSDUCER_X_OFFSET_M (-0.345). Fore/aft
 
 from __future__ import annotations
 
+# ROS isolation (2026-12-11): this node joins ROS on this PC only,
+# whatever the shell that started it says.
+import os as _os
+
+_os.environ["ROS_AUTOMATIC_DISCOVERY_RANGE"] = "LOCALHOST"
+for _var in ("ROS_STATIC_PEERS", "ROS_LOCALHOST_ONLY"):
+    _os.environ.pop(_var, None)
+
 import math
 import os
 import struct
@@ -1721,4 +1729,13 @@ def main(args=None) -> None:
 
 
 if __name__ == "__main__":
+    # Started from a shell without the pin: restart once with it, so that
+    # check_ros_isolation.py (which reads the environment at start) sees it.
+    try:
+        with open("/proc/self/environ", "rb") as _f:
+            _pinned = b"ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" in _f.read().split(b"\0")
+    except OSError:
+        _pinned = True
+    if not _pinned:
+        os.execv(sys.executable, [sys.executable] + sys.orig_argv[1:])
     main()
